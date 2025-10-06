@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Molecules Curation Assistant - Ligand Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Molecules Curation Assistant - приложение для валидации и проверки химических структур с поддержкой SMILES, CSV, SDF файлов">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-flask"></i>
+                <span>Ligand Pro</span>
+                <span class="logo-subtitle">Отчёт</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Главная</a>
+                </li>
+                <li class="nav-item">
+                    <a href="https://ligandpro.ru/" class="nav-link" target="_blank">Сайт компании</a>
+                </li>
+                <li class="nav-item">
+                    <a href="index.html#contact" class="nav-link">Контакты</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Molecules Curation Assistant</span>
+            </div>
+            <h1 class="page-title">Molecules Curation Assistant</h1>
+            <p class="page-subtitle">
+                Приложение для автоматической валидации и проверки химических структур с поддержкой SMILES, CSV, SDF файлов
+            </p>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Application Overview -->
+        <section class="problem-description">
+            <div class="container">
+                <h2 class="section-title">Обзор приложения</h2>
+                <div class="problem-content">
+                    <p class="problem-text">
+                        Разработал приложение "Molecules Curation Assistant" для автоматической валидации и проверки химических структур. 
+                        Приложение решает критическую проблему качества данных в хемоинформатике.
+                    </p>
+                    
+                    <div class="example-case">
+                        <h3>🌐 Онлайн доступ</h3>
+                        <p>
+                            <strong>URL:</strong> <a href="https://lp-molecules-curation-assistant.streamlit.app/" target="_blank" style="color: #1e40af;">https://lp-molecules-curation-assistant.streamlit.app/</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Relevance Section -->
+        <section class="relevance-section" style="background: #f8f9fa; padding: 40px 0; margin: 40px 0;">
+            <div class="container">
+                <h2 class="section-title">Актуальность</h2>
+                <div class="relevance-content">
+                    <p class="relevance-text" style="font-size: 1.1em; line-height: 1.6; margin-bottom: 30px;">
+                        Зачастую электронные базы данных и публикации содержат выборки соединений, которые необходимо тщательно проверять и обрабатывать. 
+                        Например, в статье <a href="https://www.nature.com/articles/s41587-024-02526-3" target="_blank" style="color: #1e40af; text-decoration: none;">Nature Biotechnology (2025)</a> из 645 ингибиторов KRAS 9 структур оказались невалидными.
+                    </p>
+                    
+                    <div class="literature-reference" style="background: #e3f2fd; padding: 15px; border-radius: 8px; border-left: 4px solid #2196f3; margin: 20px 0;">
+                        <strong>📚 Литература:</strong> 
+                        <a href="https://doi.org/10.1021/ci100176x" target="_blank" style="color: #1e40af; text-decoration: none;">
+                            https://doi.org/10.1021/ci100176x
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Garbage In Garbage Out Visual -->
+        <section class="gigo-section" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 50px 0; margin: 40px 0; border-radius: 15px;">
+            <div class="container">
+                <div class="gigo-content" style="text-align: center; color: white;">
+                    <div class="gigo-visual" style="display: flex; justify-content: center; align-items: center; margin: 30px 0; flex-wrap: wrap; gap: 20px;">
+                        <div class="gigo-box" style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                            <div style="font-size: 2em; margin-bottom: 10px;">🗑️</div>
+                            <div style="font-weight: bold; font-size: 1.2em;">GARBAGE</div>
+                            <div style="font-size: 0.9em; opacity: 0.9;">IN</div>
+                        </div>
+                        
+                        <div class="arrow" style="font-size: 2em; color: #fff;">→</div>
+                        
+                        <div class="gigo-box" style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 10px; backdrop-filter: blur(10px); border: 2px solid rgba(255,255,255,0.3);">
+                            <div style="font-size: 2em; margin-bottom: 10px;">🗑️</div>
+                            <div style="font-weight: bold; font-size: 1.2em;">GARBAGE</div>
+                            <div style="font-size: 0.9em; opacity: 0.9;">OUT</div>
+                        </div>
+                    </div>
+                    
+                    <div class="gigo-quote" style="font-size: 1.3em; font-weight: 600; margin: 20px 0; text-shadow: 0 2px 4px rgba(0,0,0,0.3);">
+                        "Garbage In, Garbage Out"
+                    </div>
+                    
+                    <div class="gigo-subtitle" style="font-size: 1em; opacity: 0.9; margin-top: 10px;">
+                        Принцип качества данных в хемоинформатике
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Proposed Solution -->
+        <section class="proposed-solution">
+            <div class="container">
+                <h2 class="section-title">Функциональность приложения</h2>
+                <div class="solution-content">
+                    <div class="solution-overview">
+                        <h3>Ключевые возможности</h3>
+                        <p>
+                            Приложение позволяет выполнять комплексную валидацию и курацию химических структур:
+                        </p>
+                    </div>
+
+                    <div class="solution-features">
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h3>1. Выявление грубых ошибок</h3>
+                            <p>Обнаружение молекул с ошибками в химической структуре (например, валентность), которые не обрабатываются пакетом RDKit</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h3>2. Обнаружение нестандартных символов</h3>
+                            <p>Выявление структур, содержащих нестандартные символы, например '*', 'R' и другие</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <h3>3. Выявление смесей соединений</h3>
+                            <p>Автоматическое обнаружение смесей соединений в наборе данных</p>
+                        </div>
+
+                        <div class="feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-cogs"></i>
+                            </div>
+                            <h3>4. Нормализация и стандартизация</h3>
+                            <p>Нормализация и стандартизация химической структуры для дальнейшего анализа</p>
+                        </div>
+                    </div>
+
+                    <div class="implementation-details">
+                        <h3>Входные и выходные данные</h3>
+                        <div style="background: #f8f9fa; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <h4>📥 Входные данные:</h4>
+                            <ul>
+                                <li>Одиночные SMILES</li>
+                                <li>Структуры в CSV файлах</li>
+                                <li>Структуры в SDF файлах</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #e8f5e8; padding: 15px; border-radius: 8px; margin: 15px 0;">
+                            <h4>📤 Выходные данные:</h4>
+                            <ul>
+                                <li>Списки молекул, прошедших валидацию</li>
+                                <li>Структуры с выявленными ошибками и описанием ошибок</li>
+                                <li>Экспорт в CSV, SDF файлы или через буфер обмена</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Example Usage -->
+        <section class="files-download">
+            <div class="container">
+                <h2 class="section-title">Пример работы приложения</h2>
+                <div class="files-content">
+                    <p class="files-description">
+                        Демонстрация работы приложения "Molecules Curation Assistant" на реальных данных из научной публикации.
+                    </p>
+                    
+                    <div class="files-grid">
+                        <div class="file-card">
+                            <div class="file-icon">
+                                <i class="fas fa-file-csv"></i>
+                            </div>
+                            <div class="file-info">
+                                <h3>Входные данные</h3>
+                                <p class="file-description">
+                                    <strong>Источник:</strong> Выборка из 645 ингибиторов KRAS G12D из дополнительных материалов к статье 
+                                    <a href="https://doi.org/10.1038/s41587-024-02526-3" target="_blank" style="color: #1e40af;">https://doi.org/10.1038/s41587-024-02526-3</a>
+                                </p>
+                                <div class="file-meta">
+                                    <span class="file-size">~2.1 MB</span>
+                                    <span class="file-format">CSV</span>
+                                </div>
+                                <a href="datasets/KRAS_G12D_inhibitors_update202209_updated.csv" class="btn btn-download" download>
+                                    <i class="fas fa-download"></i>
+                                    Скачать исходный файл
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="file-card">
+                            <div class="file-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="file-info">
+                                <h3>Некорректные структуры</h3>
+                                <p class="file-description">
+                                    Файл с некорректными структурами и описанием ошибок, выявленных приложением
+                                </p>
+                                <div class="file-meta">
+                                    <span class="file-size">~15 KB</span>
+                                    <span class="file-format">CSV</span>
+                                </div>
+                                <a href="datasets/molecules_errors.csv" class="btn btn-download" download>
+                                    <i class="fas fa-download"></i>
+                                    Скачать файл ошибок
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="file-card">
+                            <div class="file-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="file-info">
+                                <h3>Корректные структуры</h3>
+                                <p class="file-description">
+                                    Файл с корректными структурами, прошедшими проверку и стандартизацию
+                                </p>
+                                <div class="file-meta">
+                                    <span class="file-size">~1.8 MB</span>
+                                    <span class="file-format">CSV</span>
+                                </div>
+                                <a href="datasets/molecules_clean.csv" class="btn btn-download" download>
+                                    <i class="fas fa-download"></i>
+                                    Скачать очищенный файл
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="analysis-tools">
+                        <h3>🌐 Попробовать приложение онлайн</h3>
+                        <div class="tools-grid">
+                            <a href="https://lp-molecules-curation-assistant.streamlit.app/" target="_blank" class="tool-link">
+                                <i class="fas fa-globe"></i>
+                                <span>Molecules Curation Assistant</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Expected Results -->
+        <section class="expected-results">
+            <div class="container">
+                <h2 class="section-title">Ожидаемые результаты</h2>
+                <div class="results-content">
+                    <div class="result-item">
+                        <div class="result-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div class="result-text">
+                            <h3>Экспорт результатов</h3>
+                            <p>Возможность экспорта обеих выборок в форматах PDF или CSV для детального анализа</p>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <div class="result-text">
+                            <h3>Исправление ошибок</h3>
+                            <p>Пользователи смогут понять природу ошибок и исправить проблемные структуры</p>
+                        </div>
+                    </div>
+
+                    <div class="result-item">
+                        <div class="result-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="result-text">
+                            <h3>Повышение качества данных</h3>
+                            <p>Улучшение качества загружаемых датасетов и эффективности работы с ними</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to Main -->
+        <section class="back-to-main">
+            <div class="container">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i>
+                    Вернуться на главную
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ligand Pro</h3>
+                    <p>Разработка лекарств будущего с помощью ИИ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Направления улучшения</h4>
+                    <ul>
+                        <li><a href="datasets-improvement.html">Datasets</a></li>
+                        <li><a href="model-interpretation.html">Интерпретация моделей</a></li>
+                        <li><a href="filters-expansion.html">Фильтры</a></li>
+                        <li><a href="qsar-models.html">QSAR модели</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="https://ligandpro.ru/" target="_blank">Сайт компании</a></li>
+                        <li><a href="index.html#contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Тиньков О.В. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

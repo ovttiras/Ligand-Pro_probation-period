@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ADMET модуль - Ligand Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="ADMET модуль - разработка собственного модуля прогнозирования ADMET свойств">
+    <style>
+        .content-block {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .content-block h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .examples-list {
+            margin-bottom: 30px;
+        }
+        
+        .example-item {
+            background: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 8px;
+            border-left: 4px solid #6c757d;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .example-item h4 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .example-item p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+        }
+        
+        .benefit-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            transition: transform 0.2s ease;
+        }
+        
+        .benefit-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+        
+        .benefit-item h4 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+        
+        .benefit-item p {
+            color: #6c757d;
+            line-height: 1.6;
+            margin: 0;
+        }
+        
+        .analysis-content {
+            margin: 20px 0;
+        }
+        
+        .analysis-content > p {
+            font-size: 1.1rem;
+            color: #495057;
+            margin-bottom: 25px;
+            font-weight: 500;
+        }
+        
+        .problem-item {
+            background: white;
+            padding: 25px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border-left: 4px solid #dc3545;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .problem-item h4 {
+            color: #dc3545;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .problem-item p {
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+        
+        .problem-item ul {
+            margin: 10px 0;
+            padding-left: 20px;
+        }
+        
+        .problem-item li {
+            margin: 8px 0;
+            color: #495057;
+        }
+        
+        .problem-item a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .problem-item a:hover {
+            text-decoration: underline;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .analysis-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            font-size: 0.95rem;
+        }
+        
+        .analysis-table thead {
+            background: #f8f9fa;
+        }
+        
+        .analysis-table th {
+            padding: 15px 12px;
+            text-align: left;
+            font-weight: 600;
+            color: #495057;
+            border-bottom: 2px solid #dee2e6;
+            font-size: 0.9rem;
+        }
+        
+        .analysis-table td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: top;
+            line-height: 1.5;
+        }
+        
+        .analysis-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .analysis-table a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .analysis-table a:hover {
+            text-decoration: underline;
+        }
+        
+        .note-box {
+            background: #e7f3ff;
+            border: 1px solid #b3d9ff;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .note-box p {
+            margin: 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .note-box a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .note-box a:hover {
+            text-decoration: underline;
+        }
+        
+        .reference-box {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .reference-box p {
+            margin: 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .reference-box a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .reference-box a:hover {
+            text-decoration: underline;
+        }
+        
+        .implementation-content {
+            margin: 20px 0;
+        }
+        
+        .implementation-item {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .implementation-item h4 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+            display: flex;
+            align-items: center;
+        }
+        
+        .implementation-item p {
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+        
+        .implementation-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        
+        .feature-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .feature-item strong {
+            color: #28a745;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .github-link {
+            text-align: center;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            border: 2px dashed #dee2e6;
+        }
+        
+        .github-link a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border: 2px solid #333;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+        }
+        
+        .github-link a:hover {
+            background: #333;
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        .github-link i {
+            font-size: 1.2rem;
+        }
+        
+        .achievement-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            border-radius: 12px;
+            border: 2px solid #28a745;
+        }
+        
+        .achievement-section h4 {
+            color: #28a745;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+        
+        .achievement-item {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        
+        .achievement-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .achievement-header strong {
+            color: #333;
+            font-size: 1.2rem;
+        }
+        
+        .achievement-rank {
+            background: #ffc107;
+            color: #333;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+        
+        .achievement-item p {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+        
+        .achievement-links {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .benchmark-link, .details-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 20px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .benchmark-link {
+            background: #007bff;
+            color: white;
+            border: 2px solid #007bff;
+        }
+        
+        .benchmark-link:hover {
+            background: #0056b3;
+            border-color: #0056b3;
+            transform: translateY(-2px);
+        }
+        
+        .details-link {
+            background: #28a745;
+            color: white;
+            border: 2px solid #28a745;
+        }
+        
+        .details-link:hover {
+            background: #1e7e34;
+            border-color: #1e7e34;
+            transform: translateY(-2px);
+        }
+        
+        .achievement-links i {
+            font-size: 1rem;
+        }
+        
+        .roadmap-content {
+            margin: 20px 0;
+        }
+        
+        .roadmap-section {
+            margin: 30px 0;
+            padding: 25px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .roadmap-section h4 {
+            color: #333;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            border-bottom: 3px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .task-category {
+            margin: 25px 0;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .task-category h5 {
+            color: #28a745;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .task-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .task-list li {
+            margin: 10px 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .testing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .testing-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+        
+        .testing-item h6 {
+            color: #007bff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .testing-item ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .testing-item li {
+            margin: 8px 0;
+            color: #495057;
+            line-height: 1.5;
+        }
+        
+        .success-level {
+            margin: 25px 0;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .success-level h5 {
+            color: #ffc107;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .success-list {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .success-list li {
+            margin: 10px 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .success-level:nth-child(2) {
+            border-left-color: #28a745;
+        }
+        
+        .success-level:nth-child(2) h5 {
+            color: #28a745;
+        }
+        
+        .success-level:nth-child(3) {
+            border-left-color: #dc3545;
+        }
+        
+        .success-level:nth-child(3) h5 {
+            color: #dc3545;
+        }
+        
+        @media (max-width: 768px) {
+            .benefits-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-block {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-flask"></i>
+                <span>Ligand Pro</span>
+                <span class="logo-subtitle">Отчёт</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
+                <li class="nav-item"><a href="https://ligandpro.ru/" class="nav-link" target="_blank">Сайт компании</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>ADMET модуль</span>
+            </div>
+            <h1 class="page-title">ADMET модуль</h1>
+            <p class="page-subtitle">
+                Разработка собственного модуля прогнозирования ADMET свойств для раннего выявления перспективных соединений и снижения рисков
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <div class="content-wrapper">
+                    <div class="improvement-section">
+                        <h2>Актуальность</h2>
+                        
+                        <div class="content-block">
+                            <h3>Последствия игнорирования ADMET</h3>
+                            <div class="examples-list">
+                                <div class="example-item">
+                                    <h4>🩸 Терфенадин</h4>
+                                    <p>Антигистаминное средство. Было снято с рынка в 1997 г. из-за серьёзных аритмий (удлинение QT-интервала).</p>
+                                </div>
+                                
+                                <div class="example-item">
+                                    <h4>⚠️ Троглитазон</h4>
+                                    <p>Противодиабетический препарат. Отозван в 2000 г. из-за гепатотоксичности. Pfizer потеряла более $750 млн инвестиций в разработку.</p>
+                            </div>
+                            
+                                <div class="example-item">
+                                    <h4>🔍 Zelnecirnon (RAPT Therapeutics)</h4>
+                                    <p>Клинический холд и прекращение программы в 2024 г. из-за серьёзного случая поражения печени во время клинических испытаний.</p>
+                                </div>
+                                
+                            </div>
+                            
+                            <h3>Анализ существующих модулей ADMET</h3>
+                            <div class="analysis-content">
+                                <p>Сравнительный анализ проблем существующих на рынке ADMET модулей:</p>
+                                
+                                <div class="table-container">
+                                    <table class="analysis-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Проблема</th>
+                                                <th>Описание</th>
+                                                <th>Примеры сервисов</th>
+                                                <th>Последствия</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td><strong>Отсутствие области применимости (AD)</strong></td>
+                                                <td>QSAR модели без расчёта области применимости</td>
+                                                <td>
+                                                    <a href="https://admet.ai.greenstonebio.com/" target="_blank">ADMET-AI</a><br>
+                                                    <a href="https://biosig.lab.uq.edu.au/deeppk/" target="_blank">Deep-PK</a>
+                                                </td>
+                                                <td>Невозможность использования в регуляторных целях</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Отсутствие структурной интерпретации</strong></td>
+                                                <td>Нет возможности рациональной оптимизации ADMET профиля</td>
+                                                <td>
+                                                    <a href="https://www.way2drug.com/gusar/acutoxpredict.html" target="_blank">GUSAR</a><br>
+                                                    <a href="https://admetlab3.scbdd.com/" target="_blank">ADMETlab 3.0</a>
+                                                </td>
+                                                <td>Ограниченные возможности молекулярного дизайна</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Классификационные модели</strong></td>
+                                                <td>Использование бинарной классификации вместо регрессии</td>
+                                                <td>
+                                                    <a href="https://stoptox.mml.unc.edu/" target="_blank">STopTox</a><br>
+                                                    <a href="https://admetlab3.scbdd.com/" target="_blank">ADMETlab 3.0</a>
+                                                </td>
+                                                <td>Снижение точности и полноты оценки</td>
+                                            </tr>
+                                            <tr>
+                                                <td><strong>Небольшие объёмы выборок</strong></td>
+                                                <td>Ограниченные датасеты для обучения моделей</td>
+                                                <td><a href="https://www.epa.gov/comptox-tools/toxicity-estimation-software-tool-test" target="_blank">Toxicity Estimation Software Tool</a></td>
+                                                <td>Ограниченное химическое пространство</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                
+                                <div class="note-box">
+                                    <p><strong>Примечание:</strong> Учёт области применимости (AD) – важнейший принцип QSAR, предложенный экспертной группой OECD <a href="https://doi.org/10.1787/9789264085442-en" target="_blank">(OECD Principles for the Validation of QSAR Models)</a>. QSAR модели, построенные без AD, нельзя использовать в регуляторных целях.</p>
+                            </div>
+                            
+                                <div class="reference-box">
+                                    <p><strong>Для подробного ознакомления:</strong> <a href="datasets/ToxAI%20assistant%20%20a%20web%20platform%20for%20a%20comprehensive%20study%20of%20the%20acute%20toxicity%20of%20xenobiotics%20following%20oral%20and%20intravenous%20administration%20in%20rats.pdf" target="_blank">ToxAI assistant: a web platform for a comprehensive study of the acute toxicity of xenobiotics following oral and intravenous administration in rats</a></p>
+                                </div>
+                            </div>
+                            
+                            <h3>Ценность собственного ADMET модуля</h3>
+                            <div class="benefits-grid">
+                                <div class="benefit-item">
+                                    <h4>🧩 Гибкость</h4>
+                                    <p>Адаптация под конкретные терапевтические области</p>
+                                </div>
+                                
+                                <div class="benefit-item">
+                                    <h4>📊 Собственные данные</h4>
+                                    <p>Обучение моделей на уникальных датасетах</p>
+                                </div>
+                                
+                                <div class="benefit-item">
+                                    <h4>🛡️ Интеллектуальная собственность</h4>
+                                    <p>Рост капитализации стартапа</p>
+                                </div>
+                                
+                                <div class="benefit-item">
+                                    <h4>🌍 Привлекательность для инвесторов</h4>
+                                    <p>Наличие уникальной технологии</p>
+                                </div>
+                                
+                                <div class="benefit-item">
+                                    <h4>🚀 Конкурентное преимущество</h4>
+                                    <p>Независимость от внешних сервисов</p>
+                                </div>
+                                
+                                <div class="benefit-item">
+                                    <h4>🔗 Интеграция в AI-платформу</h4>
+                                    <p>Единый цикл генерации и оптимизации</p>
+                                </div>
+                            </div>
+                            
+                            <h3>Уже реализовано</h3>
+                            <div class="implementation-content">
+                                <div class="implementation-item">
+                                    <h4>🚀 ADMET-LP модуль</h4>
+                                    <p>Разработан собственный модуль для построения QSAR/QSPR моделей с фокусом на ADMET-свойства.</p>
+                                    <div class="implementation-features">
+                                        <div class="feature-item">
+                                            <strong>22 ADMET-свойства в готовых датасетах:</strong> ames, bbb_martins, bioavailability_ma, caco2_wang, и др.
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>Универсальная конфигурация для быстрого старта</strong>
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>CLI-интерфейс с поддержкой YAML</strong>
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>Множественные дескрипторы:</strong> RDKit, Morgan, ECFP, EState, Avalon и др - всего 17
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>ML-алгоритмы:</strong> Random Forest, XGBoost, CatBoost, SVM, Neural Networks
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>GPU-ускорение для больших датасетов</strong>
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>Lead Optimization (LO) сплиттер для реалистичного тестирования</strong>
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>Поддержка CSV и SDF форматов</strong>
+                                        </div>
+                                        <div class="feature-item">
+                                            <strong>Автоматическая установка через uv</strong>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="achievement-section">
+                                        <h4>🏆 Достижения в бенчмарках</h4>
+                                        <div class="achievement-item">
+                                            <div class="achievement-header">
+                                                <strong>Caco-2 Permeability Prediction</strong>
+                                                <span class="achievement-rank">2-е место</span>
+                                            </div>
+                                            <p>Результат в бенчмарке TDC ADMET Group: MAE = 0.272 ± 0.006</p>
+                                            <div class="achievement-links">
+                                                <a href="https://tdcommons.ai/benchmark/admet_group/01caco2/" target="_blank" class="benchmark-link">
+                                                    <i class="fas fa-trophy"></i> TDC Leaderboard
+                                                </a>
+                                                <a href="https://ovttiras.github.io/oleg_tinkov.github.io/" target="_blank" class="details-link">
+                                                    <i class="fas fa-chart-line"></i> Подробное описание
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="github-link">
+                                        <a href="https://github.com/LigandPro/ADMET_LP" target="_blank">
+                                            <i class="fab fa-github"></i> GitHub репозиторий
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <h3>Что предстоит сделать</h3>
+                            <div class="roadmap-content">
+                                <div class="roadmap-section">
+                                    <h4>📋 Задачи</h4>
+                                    
+                                    <div class="task-category">
+                                        <h5>🏗️ Платформа</h5>
+                                        <ul class="task-list">
+                                            <li>Приоритизировать для медхимиков: <strong>Tier-1, Tier-2, Tier-3</strong></li>
+                                            <li>Реализовать единый модуль автоматизации прогонов (CLI + конфиги): загрузка 22 датасетов, препроцессинг, фиксация сидов, воспроизводимые сплиты, единые метрики/отчёты</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="task-category">
+                                        <h5>🧪 Системное тестирование моделей и дескрипторов</h5>
+                                        <div class="testing-grid">
+                                            <div class="testing-item">
+                                                <h6>Модели:</h6>
+                                                <ul>
+                                                    <li><strong>Chemprop/D-MPNN (GNN)</strong></li>
+                                                    <li><strong>Градиентные бустинги</strong> (XGBoost/LightGBM/CatBoost)</li>
+                                                    <li><strong>Линейные/логистические базовые</strong></li>
+                                                    <li><strong>SMILES-трансформеры</strong> (ChemBERTa/ESM-like)</li>
+                                                    <li><strong>RF/SVM</strong> как sanity-check</li>
+                                                    <li>Модели из TDC Лидерборда</li>
+                                                </ul>
+                                            </div>
+                                            <div class="testing-item">
+                                                <h6>Дескрипторы:</h6>
+                                                <ul>
+                                                    <li><strong>ECFP4/6</strong></li>
+                                                    <li><strong>RDKit physchem</strong></li>
+                                                    <li><strong>MACCS</strong></li>
+                                                    <li>И прочее</li>
+                                                    <li>Для GNN/трансформеров — «без ручных дескрипторов» как отдельная ветка</li>
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="task-category">
+                                        <h5>🎯 Ансамбли (после стабилизации базовых результатов)</h5>
+                                        <ul class="task-list">
+                                            <li>Сравнение «лучший синглтон» vs «ансамбль» на валидации; фиксация, когда ансамбль оправдан</li>
+                                            <li>Weighted blending/stacking per-endpoint из 2–3 разнородных семейств (GNN + бустинг + SMILES-трансформер), калибровка вероятностей/ошибок</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                
+                                <div class="roadmap-section">
+                                    <h4>🏆 Что будем считать успехом проекта</h4>
+                                    
+                                    <div class="success-level">
+                                        <h5>📊 Минимальный результат (MVP, декабрь 2025)</h5>
+                                        <ul class="success-list">
+                                            <li>Сабмиты по <strong>всем 22</strong> эндпоинтам</li>
+                                            <li>Средний ранг ≤ <strong>5.0</strong> по группе; <strong>топ-3 ≥ 8</strong> эндпоинтов; <strong>топ-1 ≥ 1</strong> эндпоинт</li>
+                                            <li>Внутренний скрининг генеративных батчей по cut-off для hERG/Ames/BBB/CYP inhibit</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="success-level">
+                                        <h5>🎯 Ожидаемый результат</h5>
+                                        <ul class="success-list">
+                                            <li><strong>Средний ранг ≤ 3.0</strong> на <strong>≥ 15</strong> эндпоинтах; <strong>топ-3 ≥ 15</strong>; <strong>топ-1 = 5–7</strong> (hERG, Ames, BBB, CYP3A4/2D6/2C9 inhibit)</li>
+                                            <li>Надёжная калибровка вероятностей (ECE ≤ 0.05 на класификациях), стабильность к сид-вариациям</li>
+                                            <li>Полная интеграция API/CLI в пайплайны генерации/докинга; reproducibility-пакет (конфиги, сиды, версии)</li>
+                                        </ul>
+                                    </div>
+                                    
+                                    <div class="success-level">
+                                        <h5>⭐ Идеальный результат</h5>
+                                        <ul class="success-list">
+                                            <li><strong>Средний ранг ≤ 2.5</strong> по всем 22 задачам; <strong>топ-1 ≥ 10</strong> эндпоинтов</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ligand Pro</h3>
+                    <p>Разработка лекарств будущего с помощью ИИ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="https://ligandpro.ru/" target="_blank">Сайт компании</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Тиньков О.В. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

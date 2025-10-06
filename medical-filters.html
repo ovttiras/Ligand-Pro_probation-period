@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Анализ медицинских фильтров - Ligand Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="Анализ медицинских фильтров - разработка и анализ фильтров для оценки лекарственных свойств и безопасности соединений">
+    <style>
+        .content-block {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .content-block h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .filter-category {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .filter-category h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .filter-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .filter-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .filter-tag.important {
+            background: #d4edda;
+            color: #155724;
+        }
+        
+        .filter-tag.warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+        
+        .filter-tag.danger {
+            background: #f8d7da;
+            color: #721c24;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-item ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .feature-item li {
+            margin: 8px 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .importance-section {
+            background: #d1ecf1;
+            border: 1px solid #bee5eb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #17a2b8;
+        }
+        
+        .importance-section h4 {
+            color: #0c5460;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .importance-section p {
+            color: #0c5460;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .implementation-section {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .implementation-section h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .implementation-section ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .implementation-section li {
+            margin: 8px 0;
+            color: #155724;
+            line-height: 1.6;
+        }
+        
+        .strategy-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .strategy-section h4 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .strategy-goal, .strategy-workflow, .strategy-observation, .strategy-exception {
+            margin: 15px 0;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            border-left: 4px solid #28a745;
+        }
+        
+        .strategy-goal {
+            border-left-color: #007bff;
+        }
+        
+        .strategy-workflow {
+            border-left-color: #17a2b8;
+        }
+        
+        .strategy-observation {
+            border-left-color: #ffc107;
+        }
+        
+        .strategy-exception {
+            border-left-color: #dc3545;
+        }
+        
+        .strategy-goal h5, .strategy-workflow h5, .strategy-observation h5, .strategy-exception h5 {
+            color: #495057;
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        
+        .strategy-goal p, .strategy-observation p, .strategy-exception p {
+            color: #495057;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .strategy-workflow ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .strategy-workflow li {
+            margin: 8px 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .strategy-workflow a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .strategy-workflow a:hover {
+            text-decoration: underline;
+        }
+        
+        .comparison-section {
+            margin: 25px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-section h4 {
+            color: #495057;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            text-align: center;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+            vertical-align: top;
+        }
+        
+        .comparison-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .comparison-table strong {
+            color: #007bff;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-block {
+                padding: 20px;
+            }
+            
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+            
+            .comparison-table th,
+            .comparison-table td {
+                padding: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-flask"></i>
+                <span>Ligand Pro</span>
+                <span class="logo-subtitle">Отчёт</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
+                <li class="nav-item"><a href="https://ligandpro.ru/" class="nav-link" target="_blank">Сайт компании</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>Анализ медицинских фильтров</span>
+            </div>
+            <h1 class="page-title">Анализ медицинских фильтров</h1>
+            <p class="page-subtitle">
+                Разработка и анализ медицинских фильтров для оценки лекарственных свойств и безопасности соединений
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <div class="content-wrapper">
+                    <div class="improvement-section">
+                        <h2>Медицинские фильтры в разработке лекарств</h2>
+                        
+                        <div class="importance-section">
+                            <h4>🎯 Важность медицинских фильтров</h4>
+                            <p>Медицинские фильтры играют критическую роль в раннем отборе перспективных соединений, позволяя исключить потенциально опасные или неэффективные молекулы на ранних стадиях разработки, что значительно снижает затраты и ускоряет процесс создания новых лекарств.</p>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🔍 Основные типы медицинских фильтров</h3>
+                            
+                            <div class="filter-category">
+                                <h4>Физико-химические фильтры</h4>
+                                <div class="filter-list">
+                                    <span class="filter-tag important">Lipinski's Rule of Five</span>
+                                    <span class="filter-tag important">Veber's Rule</span>
+                                    <span class="filter-tag">LogP (липофильность)</span>
+                                    <span class="filter-tag">Молекулярная масса</span>
+                                    <span class="filter-tag">Количество атомов водорода</span>
+                                    <span class="filter-tag">Количество акцепторов водородных связей</span>
+                                    <span class="filter-tag">Количество доноров водородных связей</span>
+                                    <span class="filter-tag">Полярная поверхность (TPSA)</span>
+                                </div>
+                            </div>
+                            
+                            <div class="filter-category">
+                                <h4>Токсикологические фильтры</h4>
+                                <div class="filter-list">
+                                    <span class="filter-tag danger">PAINS (Pan Assay Interference Compounds)</span>
+                                    <span class="filter-tag danger">Brenk filters</span>
+                                    <span class="filter-tag danger">NIH filters</span>
+                                    <span class="filter-tag warning">REOS (Rapid Elimination of Swill)</span>
+                                    <span class="filter-tag warning">Unwanted substructures</span>
+                                    <span class="filter-tag">Ames test prediction</span>
+                                    <span class="filter-tag">hERG inhibition</span>
+                                    <span class="filter-tag">CYP450 inhibition</span>
+                                </div>
+                            </div>
+                            
+                            <div class="filter-category">
+                                <h4>Фармакокинетические фильтры</h4>
+                                <div class="filter-list">
+                                    <span class="filter-tag important">ADMET properties</span>
+                                    <span class="filter-tag">Биодоступность</span>
+                                    <span class="filter-tag">Проницаемость Caco-2</span>
+                                    <span class="filter-tag">BBB проницаемость</span>
+                                    <span class="filter-tag">Метаболизм</span>
+                                    <span class="filter-tag">Выведение</span>
+                                    <span class="filter-tag">Связывание с белками</span>
+                                </div>
+                            </div>
+                            
+                            <div class="filter-category">
+                                <h4>Структурные фильтры</h4>
+                                <div class="filter-list">
+                                    <span class="filter-tag">QED (Quantitative Estimate of Drug-likeness)</span>
+                                    <span class="filter-tag">SA (Synthetic Accessibility)</span>
+                                    <span class="filter-tag">Complexity</span>
+                                    <span class="filter-tag">Fsp3 (fraction of sp3 carbons)</span>
+                                    <span class="filter-tag">Chiral centers</span>
+                                    <span class="filter-tag">Aromatic rings</span>
+                                    <span class="filter-tag">Rotatable bonds</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>⚗️ Применение фильтров в разработке</h3>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <h4>Ранний скрининг</h4>
+                                    <ul>
+                                        <li>Быстрое исключение неподходящих соединений</li>
+                                        <li>Фокус на перспективных кандидатах</li>
+                                        <li>Снижение затрат на эксперименты</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Оптимизация лидов</h4>
+                                    <ul>
+                                        <li>Направленная модификация структур</li>
+                                        <li>Улучшение ADMET свойств</li>
+                                        <li>Снижение токсичности</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Виртуальный скрининг</h4>
+                                    <ul>
+                                        <li>Предварительная фильтрация баз данных</li>
+                                        <li>Отбор соединений для докинга</li>
+                                        <li>Приоритизация экспериментов</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Генерация молекул</h4>
+                                    <ul>
+                                        <li>Контроль качества генерируемых структур</li>
+                                        <li>Обеспечение лекарственности</li>
+                                        <li>Избегание проблемных фрагментов</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>📊 Современные подходы к анализу</h3>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <h4>Машинное обучение</h4>
+                                    <ul>
+                                        <li>QSAR модели для предсказания свойств</li>
+                                        <li>Классификаторы токсичности</li>
+                                        <li>Ансамбли моделей для повышения точности</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Структурные дескрипторы</h4>
+                                    <ul>
+                                        <li>Молекулярные отпечатки (fingerprints)</li>
+                                        <li>Физико-химические дескрипторы</li>
+                                        <li>3D-дескрипторы и фармакофоры</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🧭 Стратегии анализа медицинских фильтров</h3>
+                            
+                            <div class="strategy-section">
+                                <h4>🔹 Стратегия №1 — Анализ одобренных FDA лекарств</h4>
+                                
+                                <div class="strategy-goal">
+                                    <h5>Цель</h5>
+                                    <p>Определить, какие структурные фильтры (structure alerts) часто встречаются в уже одобренных лекарствах, чтобы не исключить потенциально полезные структуры при постгенерационном отборе.</p>
+                                </div>
+                                
+                                <div class="strategy-workflow">
+                                    <h5>Ход работы</h5>
+                                    <ul>
+                                        <li><strong>Выборка:</strong> 1914 FDA-одобренных лекарств</li>
+                                        <li><strong>Файл:</strong> <a href="datasets/FDA_1924.sdf" target="_blank">FDA_1924.sdf</a></li>
+                                        <li><strong>Источник:</strong> DOI: 10.1002/minf.202000113</li>
+                                        <li><strong>Скрининг:</strong> полный пул из 2742 структурных фильтров (<a href="datasets/общий_список_фильтров.csv" target="_blank">общий_список_фильтров.csv</a>)</li>
+                                        <li><strong>Результат:</strong> выявлено 411 встречающихся структурных сигналов (structure alerts)</li>
+                                        <li><strong>Файл результатов:</strong> <a href="datasets/отобранные_структуры__частично_с_MOA.csv" target="_blank">отобранные_структуры__частично_с_MOA.csv</a></li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="strategy-observation">
+                                    <h5>Наблюдение</h5>
+                                    <p>Эти фрагменты встречаются ≥10 раз в одобренных препаратах. Использование этих фильтров для отсечения соединений может привести к потере перспективных молекул.</p>
+                                </div>
+                                
+                                <div class="strategy-exception">
+                                    <h5>Исключения</h5>
+                                    <p>Если исключаются ковалентные ингибиторы, необходимо убрать, например, Michael-акцепторы.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="strategy-section">
+                                <h4>🧬 Стратегия №2 — Фокус на противоопухолевых препаратах</h4>
+                                
+                                <div class="strategy-goal">
+                                    <h5>Цель</h5>
+                                    <p>Выявить фильтры, характерные для противоопухолевых FDA-препаратов, чтобы уточнить правила допустимых структур в специфической терапевтической области.</p>
+                                </div>
+                                
+                                <div class="strategy-workflow">
+                                    <h5>Ход работы</h5>
+                                    <ul>
+                                        <li><strong>Выборка:</strong> 25 противоопухолевых FDA-одобренных препаратов</li>
+                                        <li><strong>Файл:</strong> <a href="datasets/FDA_anticancer.csv" target="_blank">FDA_anticancer.csv</a></li>
+                                        <li><strong>Скрининг:</strong> тот же набор из 2742 фильтров (<a href="datasets/общий_список_фильтров.csv" target="_blank">общий_список_фильтров.csv</a>)</li>
+                                        <li><strong>Результат:</strong> выделено 36 встречающихся structure alerts</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="comparison-section">
+                                <h4>📊 Сравнение стратегий</h4>
+                                <table class="comparison-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Параметр</th>
+                                            <th>Стратегия №1</th>
+                                            <th>Стратегия №2</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td><strong>Тип данных</strong></td>
+                                            <td>Все FDA-одобренные ЛС</td>
+                                            <td>Противоопухолевые ЛС</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Количество соединений</strong></td>
+                                            <td>1914</td>
+                                            <td>25</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Пул фильтров</strong></td>
+                                            <td>2742</td>
+                                            <td>2742</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Найдено alerts</strong></td>
+                                            <td>411</td>
+                                            <td>36</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Основное назначение</strong></td>
+                                            <td>Определение общих «безопасных» фрагментов</td>
+                                            <td>Идентификация терапевтически релевантных alerts</td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Вывод</strong></td>
+                                            <td>Избегать избыточной фильтрации</td>
+                                            <td>Возможность точечной настройки фильтров</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                        
+                        <div class="implementation-section">
+                            <h4>🚀 Реализация в платформе</h4>
+                            <ul>
+                                <li>Интеграция множественных фильтров в единую систему</li>
+                                <li>Автоматическая оценка соединений по различным критериям</li>
+                                <li>Визуализация результатов фильтрации</li>
+                                <li>Настраиваемые пороговые значения для различных проектов</li>
+                                <li>Отчеты по соответствию фильтрам с рекомендациями</li>
+                                <li>Интеграция с модулями генерации и оптимизации молекул</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ligand Pro</h3>
+                    <p>Разработка лекарств будущего с помощью ИИ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="https://ligandpro.ru/" target="_blank">Сайт компании</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Тиньков О.В. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

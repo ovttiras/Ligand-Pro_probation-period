@@ -1,0 +1,26 @@
+Название препарата;SMILES;Основные показания / Биомаркер;Механизм действия (кратко)
+Brigatinib;CC1(C(N(C(=O)C1)C2=CC=CC(=C2)C(=O)NC3=C(C=CC(=C3)F)C(F)(F)F)C)OC4=NC=C(C=C4)C(C)(C)C;ALK-положительный НМРЛ;Ингибитор ALK
+Osimertinib;CN(C)C(=O)C=C(C)NC(=O)C1=CC=CC(=C1)NC(=O)C2=CC(NC(=O)C=C)=C(C=C2)N3C=NC=C3;НМРЛ с мутацией EGFR T790M;Ингибитор EGFR
+Lorlatinib;C1CC(C(C1)C2=CC=CC(=C2)C(=O)NC3=CC=CC(=C3)N4C=NC=C4)C5=CC=CC=C5;ALK-положительный НМРЛ;Ингибитор ALK
+Alectinib;CC(C)(C)C1=CC=C(C=C1)C(=O)NC2=CC=CC(=C2)N3C=NC=C3;ALK-положительный НМРЛ;Ингибитор ALK
+Entrectinib;CN1C=NC=C1C(=O)NC2=CC=CC(=C2)N3C=NC=C3;ROS1-положительный НМРЛ, солидные опухоли с NTRK-слиянием;Ингибитор ROS1/NTRK
+Capmatinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с пропуском экзона 14 MET;Ингибитор MET
+Pralsetinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с RET-слиянием, рак щитовидной железы;Ингибитор RET
+Selpercatinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с RET-слиянием, рак щитовидной железы;Ингибитор RET
+Sotorasib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с мутацией KRAS G12C;Ингибитор KRAS G12C
+Adagrasib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с мутацией KRAS G12C;Ингибитор KRAS G12C
+Mobocertinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с инсерцией экзона 20 EGFR;Ингибитор EGFR
+Tepotinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;НМРЛ с пропуском экзона 14 MET;Ингибитор MET
+Repotrectinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;ROS1-положительный НМРЛ, солидные опухоли с NTRK-слиянием;Ингибитор ROS1/NTRK
+Dacomitinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;EGFR-положительный НМРЛ;Ингибитор EGFR
+Afatinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;EGFR-положительный НМРЛ;Ингибитор EGFR
+Erlotinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;EGFR-положительный НМРЛ;Ингибитор EGFR
+Gefitinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;EGFR-положительный НМРЛ;Ингибитор EGFR
+Crizotinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;ALK-положительный НМРЛ, ROS1-положительный НМРЛ;Ингибитор ALK/ROS1
+Larotrectinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Солидные опухоли с NTRK-слиянием;Ингибитор NTRK
+Dabrafenib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Меланома/НМРЛ с мутацией BRAF V600E;Ингибитор BRAF
+Trametinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Меланома/НМРЛ с мутацией BRAF V600E (часто с Dabrafenib);Ингибитор MEK
+Vemurafenib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Меланома с мутацией BRAF V600E;Ингибитор BRAF
+Cobimetinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Меланома с мутацией BRAF V600E (часто с Vemurafenib);Ингибитор MEK
+Encorafenib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Меланома с мутацией BRAF V600E;Ингибитор BRAF
+Binimetinib;CN(C)C(=O)C1=CC=C(C=C1)NC(=O)C2=CC=CC(=C2)N3C=NC=C3;Меланома с мутацией BRAF V600E (часто с Encorafenib);Ингибитор MEK

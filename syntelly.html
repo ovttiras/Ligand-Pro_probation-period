@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SYNTELLY - Ligand Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="SYNTELLY - модульная платформа с расширенной базой данных и возможностями прогнозирования и генерации молекулярных структур">
+    <style>
+        .content-block {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .content-block h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-item ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .feature-item li {
+            margin: 8px 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .database-stats {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            text-align: center;
+        }
+        
+        .database-stats h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.4rem;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+        
+        .module-category {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .module-category h5 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .module-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .module-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .advantage-section {
+            background: #d4edda;
+            border: 1px solid #c3e6cb;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #28a745;
+        }
+        
+        .advantage-section h4 {
+            color: #155724;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .advantage-section ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .advantage-section li {
+            margin: 8px 0;
+            color: #155724;
+            line-height: 1.6;
+        }
+        
+        .advantage-section a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .advantage-section a:hover {
+            text-decoration: underline;
+        }
+        
+        .update-timeline {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .update-timeline h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .update-timeline p {
+            color: #856404;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-block {
+                padding: 20px;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-flask"></i>
+                <span>Ligand Pro</span>
+                <span class="logo-subtitle">Отчёт</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
+                <li class="nav-item"><a href="https://ligandpro.ru/" class="nav-link" target="_blank">Сайт компании</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>SYNTELLY</span>
+            </div>
+            <h1 class="page-title">SYNTELLY</h1>
+            <p class="page-subtitle">
+                Модульная платформа, сочетающая в себе расширенную базу данных по различным видам свойств с возможностями прогнозирования и генерации молекулярных структур
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <div class="content-wrapper">
+                    <div class="improvement-section">
+                        <h2>О платформе SYNTELLY</h2>
+                        
+                        <div class="database-stats">
+                            <h4>📊 Масштаб базы данных</h4>
+                            <div class="stats-grid">
+                                <div class="stat-item">
+                                    <span class="stat-number">155+ млн</span>
+                                    <span class="stat-label">химических соединений</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">160+ млн</span>
+                                    <span class="stat-label">источников литературы</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-number">16 млн</span>
+                                    <span class="stat-label">патентов</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🔍 Возможности поиска и анализа</h3>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <h4>Поиск по базе данных</h4>
+                                    <ul>
+                                        <li>Поиск по обширной базе данных веществ</li>
+                                        <li>Поиск в литературе и патентах</li>
+                                        <li>Интеграция с научными источниками</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Сравнение молекул</h4>
+                                    <ul>
+                                        <li>Одновременное сравнение до 20 структур</li>
+                                        <li>Выбор конкретных характеристик для сравнения</li>
+                                        <li>Анализ различных свойств</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🧬 Прогнозирование свойств</h3>
+                            <div class="module-category">
+                                <h5>ADMET свойства и токсичности</h5>
+                                <p>Доступны разнообразные физико-химические свойства для ADMET анализа. <a href="https://www.notion.so/2691579e87a180e8a109fab3a862e164?pvs=21" target="_blank">Подробный список свойств</a></p>
+                            </div>
+                            
+                            <div class="module-category">
+                                <h5>Спектральное прогнозирование</h5>
+                                <div class="module-list">
+                                    <span class="module-tag">Тандемная масс-спектрометрия (QToF-MS/MS)</span>
+                                    <span class="module-tag">Инфракрасная спектроскопия</span>
+                                    <span class="module-tag">ЯМР 1H</span>
+                                    <span class="module-tag">ЯМР 13C</span>
+                                    <span class="module-tag">ЯМР 15N</span>
+                                    <span class="module-tag">ЯМР 19F</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🎯 Генерация и визуализация</h3>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <h4>SynMap 2D/3D карты</h4>
+                                    <ul>
+                                        <li>Визуализация химического пространства</li>
+                                        <li>Выявление кластеров в данных</li>
+                                        <li>Анализ распределения свойств</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Генератор молекул</h4>
+                                    <ul>
+                                        <li>Генерация с заданными параметрами</li>
+                                        <li>Контроль синтетической доступности</li>
+                                        <li>Настройка физико-химических свойств</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            
+                            <div class="module-category">
+                                <h5>Параметры генерации</h5>
+                                <div class="module-list">
+                                    <span class="module-tag">QED</span>
+                                    <span class="module-tag">CATS</span>
+                                    <span class="module-tag">Температура кипения</span>
+                                    <span class="module-tag">Температура плавления</span>
+                                    <span class="module-tag">LD50 мыши перорально</span>
+                                    <span class="module-tag">LogP</span>
+                                    <span class="module-tag">LogS</span>
+                                    <span class="module-tag">Растворимость в ДМСО</span>
+                                    <span class="module-tag">Complexity</span>
+                                    <span class="module-tag">Syba</span>
+                                    <span class="module-tag">Brutto</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>⚗️ Химические реакции и синтез</h3>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <h4>Ретросинтетический анализ</h4>
+                                    <ul>
+                                        <li>Прогнозирование продуктов реакций</li>
+                                        <li>Планирование синтетических маршрутов</li>
+                                        <li>Оценка схем реакций</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Экономический анализ</h4>
+                                    <ul>
+                                        <li>Расчет стоимости реакций</li>
+                                        <li>Оценка доступности реагентов</li>
+                                        <li>Оптимизация синтетических путей</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🔄 Конвертация и номенклатура</h3>
+                            <div class="feature-grid">
+                                <div class="feature-item">
+                                    <h4>Конвертор структур</h4>
+                                    <ul>
+                                        <li>Конвертация из PDF в химические форматы</li>
+                                        <li>Поддержка различных форматов данных</li>
+                                        <li>Автоматическое распознавание структур</li>
+                                    </ul>
+                                </div>
+                                <div class="feature-item">
+                                    <h4>Систематическая номенклатура</h4>
+                                    <ul>
+                                        <li>Генерация названий по правилам IUPAC</li>
+                                        <li>Поддержка русского и английского языков</li>
+                                        <li>Стандартизация химических названий</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="advantage-section">
+                            <h4>💎 Преимущества платформы</h4>
+                            <ul>
+                                <li><strong>Модульная архитектура:</strong> Большое количество взаимосвязанных модулей для комплексного анализа</li>
+                                <li><strong>Удобный интерфейс:</strong> Интуитивно понятный пользовательский интерфейс</li>
+                                <li><strong>Постоянные обновления:</strong> Регулярное улучшение функциональности</li>
+                                <li><strong>Интеграция данных:</strong> Объединение химических, биологических и литературных данных</li>
+                                <li><strong>Масштабируемость:</strong> Обработка больших объемов данных</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="update-timeline">
+                            <h4>🔄 Развитие платформы</h4>
+                            <p>За последний год платформа получила <strong>пять обновлений</strong>, что демонстрирует активное развитие и постоянное улучшение функциональности. Согласно <a href="https://syntelly.ru/russianmedia/tpost/nln07926g1-fond-voshod-investiroval-v-proekt-syntel" target="_blank">источнику</a>, SYNTELLY представляет собой мощную базу данных с обширными возможностями для химических исследований.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ligand Pro</h3>
+                    <p>Разработка лекарств будущего с помощью ИИ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="https://ligandpro.ru/" target="_blank">Сайт компании</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Тиньков О.В. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

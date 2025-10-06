@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KRAS_VS_assistant - Ligand Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="KRAS_VS_assistant - QSAR модели ингибиторов KRAS G12D с веб-приложением для виртуального скрининга">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-flask"></i>
+                <span>Ligand Pro</span>
+                <span class="logo-subtitle">Отчёт</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
+                <li class="nav-item"><a href="https://ligandpro.ru/" class="nav-link" target="_blank">Сайт компании</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>KRAS_VS_assistant</span>
+            </div>
+            <h1 class="page-title">KRAS_VS_assistant</h1>
+            <p class="page-subtitle">
+                QSAR модели ингибиторов KRAS G12D с веб-приложением для виртуального скрининга и молекулярного дизайна
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <!-- Project Overview -->
+        <section class="problem-description">
+            <div class="container">
+                <h2 class="section-title">Обзор проекта</h2>
+                <div class="problem-content">
+                    <p class="problem-text">
+                        На сегодняшний день ингибиторы KRAS G12D разрабатываются как эффективные лекарства для лечения онкологических патологий. 
+                        Существующие QSAR модели ингибиторов KRAS G12D характеризуются рядом ограничений, основными из которых являются отсутствие определения области применимости и имплементация в виде приложений для виртуального скрининга.
+                    </p>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- QSAR Modeling -->
+        <section class="qsar-modeling">
+            <div class="container">
+                <h2 class="section-title">1. QSAR моделирование</h2>
+                <div class="solution-content">
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196f3; text-align: center;">
+                        <h3 style="color: #1e40af; margin-bottom: 15px;">📊 Разработано 75 QSAR моделей</h3>
+                        <p style="font-size: 1.1em; margin-bottom: 15px; color: #495057;">
+                            Подробнее можно ознакомиться в репозитории GitHub
+                        </p>
+                        <a href="https://github.com/LigandPro/QSAR_KRAS_inhibitors" target="_blank" class="btn btn-primary" style="padding: 10px 25px; font-size: 1em;">
+                            <i class="fab fa-github"></i>
+                            Открыть репозиторий
+                        </a>
+                    </div>
+
+                    <div class="modeling-results">
+                        <h3>Результаты моделирования</h3>
+                        <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4caf50;">
+                            <h4>🏆 Наилучшая QSAR модель</h4>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li><strong>Дескрипторы:</strong> ECFP4</li>
+                                <li><strong>Метод ML:</strong> CatBoost</li>
+                                <li><strong>Q²cv:</strong> 0.65</li>
+                                <li><strong>Q²test:</strong> 0.66</li>
+                                <li><strong>Область применимости:</strong> 78%</li>
+                            </ul>
+                        </div>
+                        
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #6c757d;">
+                            <h4>✅ Валидация модели</h4>
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li>Внутренняя пятикратная кросс-валидация</li>
+                                <li>Y-рандомизация</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="comparative-analysis">
+                        <h3>📊 Сравнительный анализ QSAR исследований ингибиторов KRAS G12D</h3>
+                        <div style="overflow-x: auto; margin: 20px 0;">
+                            <table style="width: 100%; border-collapse: collapse; font-size: 0.9em; background: white; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                                <thead>
+                                    <tr style="background: #1e40af; color: white;">
+                                        <th style="padding: 12px; text-align: center; border: 1px solid #ddd;">№</th>
+                                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Сравниваемый параметр</th>
+                                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Nadee et al. <a href="https://doi.org/10.1002/adts.202400489" target="_blank" style="color: white; text-decoration: none;">[19]</a></th>
+                                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd;">Ajmal et al. <a href="https://doi.org/10.3390/ph17050551" target="_blank" style="color: white; text-decoration: none;">[20]</a></th>
+                                        <th style="padding: 12px; text-align: left; border: 1px solid #ddd; background: #1e40af; color: white;">Настоящее исследование</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">1</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Тип разработанных QSAR моделей</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Бинарная классификация</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Бинарная классификация</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold; color: #28a745;">Регрессия</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">2</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Описание процедуры препроцессинга экспериментальных данных в соответствии с общеобязательными требованиями</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold; color: #28a745;">да</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">3</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Молекулярные дескрипторы</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">PubChem</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">2D MOE</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold;">ECFP4, Klekota-Roth, PubChem, MACCS, RDKit, OEstate, ALogPS, CDK, Dragon, QNPR, alvaDesc, Fragmentor, MOLD2, MORDRED</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">4</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Методы машинного обучения</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">random forest, k-nearest neighbors, support vector machine, XGBoost, LightGBM, CatBoost</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">random forest, k-nearest neighbors, support vector machine</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold;">random forest, k-nearest neighbors, support vector machine, XGBoost, LightGBM, CatBoost, Multilayered perceptron, deep neural network, associative neural networks, multiple linear regression analysis, transformer convolutional neural network, Attentive FP, Chemprop</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">5</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Использование y-рандомизации с целью выявления случайной корреляции</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold; color: #28a745;">да</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">6</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Определение области применимости – III обязательный принцип QSAR моделирования OECD</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold; color: #28a745;">да</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">7</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Структурная интерпретация - V рекомендуемый принцип QSAR моделирования OECD</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold; color: #28a745;">да</td>
+                                    </tr>
+                                    <tr>
+                                        <td style="padding: 10px; text-align: center; border: 1px solid #ddd; background: #f8f9fa;">8</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd;">Форма имплементации QSAR моделей</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; color: #dc3545;">нет</td>
+                                        <td style="padding: 10px; border: 1px solid #ddd; background: #e8f5e8; font-weight: bold; color: #28a745;">веб-приложение со свободным доступом</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- Structural Interpretation -->
+        <section class="structural-interpretation">
+            <div class="container">
+                <h2 class="section-title">2. Структурная интерпретация</h2>
+                <div class="interpretation-content">
+                    <div style="background: #e3f2fd; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #2196f3;">
+                        <h4>🔬 Анализ структурных особенностей</h4>
+                        <p>В ходе QSAR моделирования выполнена структурная интерпретация, на основании которой проведен рациональный молекулярный дизайн, позволивший предложить ряд перспективных ингибиторов KRAS G12D.</p>
+                    </div>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Web Application -->
+        <section class="web-application">
+            <div class="container">
+                <h2 class="section-title">3. Приложение KRAS_VS_assistant</h2>
+                <div class="app-content">
+                    <div class="app-overview">
+                        <h3>Веб-приложение для виртуального скрининга</h3>
+                        <p>Наилучшая QSAR модель интегрирована в веб-приложение KRAS_VS_assistant, обеспечивая удобный доступ к предсказаниям ингибирующей активности для исследователей.</p>
+                    </div>
+
+                    <div class="app-card" style="background: #f8f9fa; padding: 25px; border-radius: 15px; margin: 20px 0; border: 2px solid #e9ecef; text-align: center;">
+                        <div class="app-icon" style="font-size: 3em; margin-bottom: 20px; color: #1e40af;">
+                            <i class="fas fa-brain"></i>
+                        </div>
+                        <h4 style="color: #1e40af; margin-bottom: 15px;">KRAS_VS_assistant</h4>
+                        <p style="font-size: 1.1em; margin-bottom: 20px; color: #495057;">
+                            Веб-приложение включает расчет уровня ингибирующей активности с учётом области применимости
+                        </p>
+                        <a href="https://kras-vs-assistant.streamlit.app/" target="_blank" class="btn btn-primary" style="padding: 12px 30px; font-size: 1.1em;">
+                            <i class="fas fa-external-link-alt"></i>
+                            Открыть приложение
+                        </a>
+                    </div>
+
+                    <div class="app-features">
+                        <h4>Функции веб-приложения</h4>
+                        <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0;">
+                            <ul style="margin: 15px 0; padding-left: 20px;">
+                                <li>Расчет уровня ингибирующей активности с учётом области применимости</li>
+                                <li>Определение соответствия исследуемых соединений правилам биодоступности Muegge</li>
+                                <li>Идентификация PAINS (Pan Assay Interference Compounds)</li>
+                                <li>Выявление токсикофоров</li>
+                                <li>Применение фильтров Brenk</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Molecular Docking -->
+        <section class="molecular-docking">
+            <div class="container">
+                <h2 class="section-title">4. Молекулярный докинг</h2>
+                <div class="docking-content">
+                    <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #4caf50;">
+                        <h4>🧬 Исследование связей с активным сайтом</h4>
+                        <p>Природа связей предложенных ингибиторов с активным сайтом KRAS G12D дополнительно исследована молекулярным докингом для подтверждения механизма действия.</p>
+                    </div>
+                    
+                    <div style="background: #f8f9fa; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 4px solid #6c757d;">
+                        <h4>✅ Взаимосогласованность результатов</h4>
+                        <p>Полученные результаты QSAR моделирования и молекулярного докинга характеризуются взаимосогласованностью, что подтверждает надежность предсказаний.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Report Download -->
+        <section class="expected-results">
+            <div class="container">
+                <h2 class="section-title">Подробный отчёт о QSAR моделировании, структурной интерпретации, дизайне, молекулярном докинге</h2>
+                <div class="results-content">
+                    <div class="manuscript-card" style="background: #f8f9fa; padding: 30px; border-radius: 15px; text-align: center; border: 2px solid #e9ecef;">
+                        <div class="manuscript-icon" style="font-size: 3em; margin-bottom: 20px; color: #1e40af;">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <a href="datasets/KRAS_VS_assistant.pdf" class="btn btn-primary" download style="padding: 12px 30px; font-size: 1.1em;">
+                            <i class="fas fa-download"></i>
+                            Скачать отчёт (PDF)
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Back to Main -->
+        <section class="back-to-main">
+            <div class="container">
+                <a href="index.html" class="btn btn-primary">
+                    <i class="fas fa-arrow-left"></i>
+                    Вернуться на главную
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ligand Pro</h3>
+                    <p>Разработка лекарств будущего с помощью ИИ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Направления улучшения</h4>
+                    <ul>
+                        <li><a href="datasets-improvement.html">Datasets</a></li>
+                        <li><a href="model-interpretation.html">Интерпретация моделей</a></li>
+                        <li><a href="filters-expansion.html">Фильтры</a></li>
+                        <li><a href="qsar-models.html">QSAR модели</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="https://ligandpro.ru/" target="_blank">Сайт компании</a></li>
+                        <li><a href="index.html#contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Тиньков О.В. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

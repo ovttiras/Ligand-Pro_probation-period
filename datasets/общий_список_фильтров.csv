@@ -1,0 +1,37 @@
+Name set of rules 		Alert Description	Molecule Count
+Dundee	0	Michael acceptor	1
+BMS 	0	acrylate	1
+BMS 	1	halo_acrylate	1
+SureChEMBL 	0	Ethene	1
+MLSMR 	0	vinyl michael acceptor2	1
+LINT 	0	high halogen content (>3)	1
+LINT 	1	terminal vinyl	1
+LINT 	2	alpha beta-unsaturated ketones and  center of Michael reactivity	1
+Alarm-NMR 	0	c1ccccc1O	1
+Alarm-NMR 	1	C=CC(=O)N	1
+Electrophilic 	0	Acetates	1
+Electrophilic 	1	Polarised alkene-amides	1
+Genotoxic-Carcinogenicity 	0	Aromatic amines	25
+Genotoxic-Carcinogenicity 	1	α, β-Unsaturated carbonyl	1
+Genotoxic-Carcinogenicity 	2	α, β-Unsaturated carbonyls	1
+Non-Genotoxic-Carcinogenicity	0	Halogenated benzene	1
+Non-Genotoxic-Carcinogenicity	1	α,β unsaturated carbonyls	1
+Reactive-Unstable-Toxic 	0	Alkyl Halides	1
+Reactive-Unstable-Toxic 	1	Simple anilines and phenols	1
+Reactive-Unstable-Toxic 	2	Acrylamides	1
+Reactive-Unstable-Toxic 	3	Michael acceptors (α,β-unsaturated carbonyls)	1
+Reactive-Unstable-Toxic 	4	Enamines	1
+Reactive-Unstable-Toxic 	5	Vinyl ketones (Michael acceptors)	1
+Skin	0	Aromatic primary and secondary amines	25
+Skin	1	Aromatic amines	25
+Skin	2	Aromatic amines precursors	25
+Skin	3	Esters of aromatic alcohols and their thio and aza analogues	25
+Skin	4	α, β-Unsaturated carbonyls	1
+Skin	5	Activated alkene (Michael acceptor) (1)	1
+Skin	6	Activated alkene (Michael acceptor) (2)	1
+Toxicophore 	0	masked_aniline	25
+Toxicophore 	1	imidazole	24
+Toxicophore 	2	acrylamide	1
+Toxicophore 	3	enamine	1
+Toxicophore 	4	michael_acceptors_double	1
+Toxicophore 	5	terminal_vinyl	1

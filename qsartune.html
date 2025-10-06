@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QSARtune - Ligand Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <meta name="description" content="QSARtune - мощный инструмент для предобработки данных и построения QSAR моделей">
+    <style>
+        .content-block {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 10px;
+            margin: 20px 0;
+            border: 1px solid #e9ecef;
+        }
+        
+        .content-block h3 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            border-bottom: 2px solid #007bff;
+            padding-bottom: 10px;
+        }
+        
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        
+        .feature-item {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .feature-item h4 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .feature-item ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+        
+        .feature-item li {
+            margin: 8px 0;
+            color: #495057;
+            line-height: 1.6;
+        }
+        
+        .comparison-section {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 10px;
+            margin: 25px 0;
+            border-left: 4px solid #007bff;
+        }
+        
+        .comparison-section h4 {
+            color: #007bff;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+        
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .comparison-table th {
+            background: #007bff;
+            color: white;
+            padding: 15px;
+            text-align: left;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 15px;
+            border-bottom: 1px solid #dee2e6;
+        }
+        
+        .comparison-table tbody tr:hover {
+            background: #f8f9fa;
+        }
+        
+        .limitation-box {
+            background: #fff3cd;
+            border: 1px solid #ffc107;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 4px solid #ffc107;
+        }
+        
+        .limitation-box h4 {
+            color: #856404;
+            margin-bottom: 15px;
+            font-size: 1.2rem;
+        }
+        
+        .limitation-box p {
+            color: #856404;
+            margin: 0;
+            line-height: 1.6;
+        }
+        
+        .limitation-box a {
+            color: #007bff;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .limitation-box a:hover {
+            text-decoration: underline;
+        }
+        
+        .descriptor-category {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .descriptor-category h5 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .descriptor-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .descriptor-tag {
+            background: #e9ecef;
+            color: #495057;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        .algorithm-category {
+            margin: 20px 0;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e9ecef;
+        }
+        
+        .algorithm-category h5 {
+            color: #495057;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+        }
+        
+        .algorithm-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        
+        .algorithm-tag {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .feature-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .content-block {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <i class="fas fa-flask"></i>
+                <span>Ligand Pro</span>
+                <span class="logo-subtitle">Отчёт</span>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item"><a href="index.html" class="nav-link">Главная</a></li>
+                <li class="nav-item"><a href="https://ligandpro.ru/" class="nav-link" target="_blank">Сайт компании</a></li>
+                <li class="nav-item"><a href="index.html#contact" class="nav-link">Контакты</a></li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <div class="breadcrumb">
+                <a href="index.html">Главная</a>
+                <i class="fas fa-chevron-right"></i>
+                <span>QSARtune</span>
+            </div>
+            <h1 class="page-title">QSARtune</h1>
+            <p class="page-subtitle">
+                Мощный инструмент для предобработки данных и построения QSAR моделей с широким набором дескрипторов и методов машинного обучения
+            </p>
+        </div>
+    </section>
+
+    <main>
+        <section class="content-section">
+            <div class="container">
+                <div class="content-wrapper">
+                    <div class="improvement-section">
+                        <h2>Возможности QSARtune</h2>
+                        
+                        <div class="content-block">
+                            <h3>🔧 Предобработка данных</h3>
+                            <p>QSARtune является мощным инструментом в предобработке данных для QSAR моделирования:</p>
+                            <ul>
+                                <li>Различные варианты обработки дубликатов</li>
+                                <li>Разделение данных: Random, Stratified, Scaffold-based</li>
+                                <li>Конвертация SDF в CSV</li>
+                                <li>Логарифмирование таргета при необходимости</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🧬 Широкий набор дескрипторов</h3>
+                            <div class="descriptor-category">
+                                <h5>Основные дескрипторы</h5>
+                                <div class="descriptor-list">
+                                    <span class="descriptor-tag">Avalon</span>
+                                    <span class="descriptor-tag">ECFP</span>
+                                    <span class="descriptor-tag">ECFP_counts</span>
+                                    <span class="descriptor-tag">PathFP</span>
+                                    <span class="descriptor-tag">MACCS.keys</span>
+                                </div>
+                            </div>
+                            
+                            <div class="descriptor-category">
+                                <h5>Физико-химические дескрипторы</h5>
+                                <div class="descriptor-list">
+                                    <span class="descriptor-tag">UnscaledPhyschemDescriptors</span>
+                                    <span class="descriptor-tag">UnscaledJazzyDescriptors</span>
+                                    <span class="descriptor-tag">UnscaledZScalesDescriptors</span>
+                                    <span class="descriptor-tag">PhyschemDescriptors</span>
+                                    <span class="descriptor-tag">JazzyDescriptors</span>
+                                    <span class="descriptor-tag">ZScales</span>
+                                </div>
+                            </div>
+                            
+                            <div class="descriptor-category">
+                                <h5>Специализированные дескрипторы</h5>
+                                <div class="descriptor-list">
+                                    <span class="descriptor-tag">Precomputed DescriptorFromFile</span>
+                                    <span class="descriptor-tag">SmilesFromFile</span>
+                                    <span class="descriptor-tag">SmilesAndSidelnfoFromFile</span>
+                                    <span class="descriptor-tag">ScaledDescriptor</span>
+                                    <span class="descriptor-tag">CompositeDescriptor</span>
+                                    <span class="descriptor-tag">AmorProtDescriptors</span>
+                                    <span class="descriptor-tag">UnscaledMAPC</span>
+                                    <span class="descriptor-tag">UnscaledZScalesDescriptors</span>
+                                    <span class="descriptor-tag">MAPC</span>
+                                </div>
+                            </div>
+                            
+                            <p><strong>Подробнее:</strong> <a href="https://molecularai.github.io/QSARtuna/descriptors.html" target="_blank">https://molecularai.github.io/QSARtuna/descriptors.html</a></p>
+                        </div>
+                        
+                        <div class="content-block">
+                            <h3>🤖 Методы машинного обучения</h3>
+                            <div class="algorithm-category">
+                                <h5>Классические алгоритмы</h5>
+                                <div class="algorithm-list">
+                                    <span class="algorithm-tag">AdaBoostClassifier</span>
+                                    <span class="algorithm-tag">Lasso</span>
+                                    <span class="algorithm-tag">KNeighborsClassifier</span>
+                                    <span class="algorithm-tag">KNeighborsRegressor</span>
+                                    <span class="algorithm-tag">LogisticRegression</span>
+                                    <span class="algorithm-tag">PLSRegression</span>
+                                    <span class="algorithm-tag">RandomForestClassifier</span>
+                                    <span class="algorithm-tag">RandomForestRegressor</span>
+                                    <span class="algorithm-tag">Ridge</span>
+                                    <span class="algorithm-tag">SVC</span>
+                                    <span class="algorithm-tag">SVR</span>
+                                    <span class="algorithm-tag">XGBRegressor</span>
+                                </div>
+                            </div>
+                            
+                            <div class="algorithm-category">
+                                <h5>Специализированные алгоритмы</h5>
+                                <div class="algorithm-list">
+                                    <span class="algorithm-tag">PRFCIassifier</span>
+                                    <span class="algorithm-tag">ChemPropRegressor</span>
+                                    <span class="algorithm-tag">ChemPropClassifier</span>
+                                    <span class="algorithm-tag">ChemPropHyperoptClassifier</span>
+                                    <span class="algorithm-tag">ChemPropHyperoptRegressor</span>
+                                    <span class="algorithm-tag">ChemPropHyperoptRegressorPretrained</span>
+                                </div>
+                            </div>
+                            
+                            <div class="algorithm-category">
+                                <h5>Продвинутые алгоритмы</h5>
+                                <div class="algorithm-list">
+                                    <span class="algorithm-tag">CalibratedClassifierCVWithVA</span>
+                                    <span class="algorithm-tag">Mapie</span>
+                                    <span class="algorithm-tag">CustomRegressionModel</span>
+                                    <span class="algorithm-tag">CustomClassificationModel</span>
+                                </div>
+                            </div>
+                            
+                            <p><strong>Подробнее:</strong> <a href="https://molecularai.github.io/QSARtuna/algorithms.html" target="_blank">https://molecularai.github.io/QSARtuna/algorithms.html</a></p>
+                        </div>
+                        
+                        <div class="comparison-section">
+                            <h4>📊 Сравнение на примере моделирования CACO-2</h4>
+                            <p><strong>Задача:</strong> <a href="https://tdcommons.ai/benchmark/admet_group/01caco2/" target="_blank">TDC ADMET Group - CACO-2 Permeability Prediction</a></p>
+                            
+                            <table class="comparison-table">
+                                <thead>
+                                    <tr>
+                                        <th>Модель</th>
+                                        <th>Метод</th>
+                                        <th>МАЕ</th>
+                                        <th>Описание</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td><strong>Ручная модель</strong></td>
+                                        <td>Градиентный бустинг + RDKit дескрипторы</td>
+                                        <td><strong>0.272</strong></td>
+                                        <td>Разработана "вручную" наилучшая модель</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>QSARtune базовая</strong></td>
+                                        <td>ECFP, ECFP_counts, MACCS_keys, PathFP + SVR, RandomForest, Ridge, Lasso, PLS, KNN</td>
+                                        <td><strong>0.339</strong></td>
+                                        <td>Базовая конфигурация QSARtune</td>
+                                    </tr>
+                                    <tr>
+                                        <td><strong>QSARtune расширенная</strong></td>
+                                        <td>Расширенный пул дескрипторов и методов ML</td>
+                                        <td><strong>0.379</strong></td>
+                                        <td>При расширении пула дескрипторов и методов</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            
+                            <div style="margin-top: 20px;">
+                                <p><strong>Подробные результаты:</strong></p>
+                                <ul>
+                                    <li><strong>Ручная модель:</strong> <a href="https://ovttiras.github.io/oleg_tinkov.github.io/" target="_blank">Подробное описание</a></li>
+                                    <li><strong>QSARtune базовая:</strong> <a href="https://github.com/LigandPro/ADMET_LP/blob/main/notebook/Absorption/Caco2/qsar_tuna/CACO_tuna_BASE.ipynb" target="_blank">CACO_tuna_BASE.ipynb</a></li>
+                                    <li><strong>QSARtune расширенная:</strong> <a href="https://github.com/LigandPro/ADMET_LP/blob/main/notebook/Absorption/Caco2/qsar_tuna/CACO_tuna_add_Avalone_XGBRegressor.ipynb" target="_blank">CACO_tuna_add_Avalone_XGBRegressor.ipynb</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="limitation-box">
+                            <h4>⚠️ Ограничения QSARtune</h4>
+                            <p>Отсутствует определение области применимости (AD) разработанных моделей, что не соответствует одному из основополагающих принципов QSAR моделирования, которые предложены экспертной группой OECD. Соответственно, такие модели не могут быть использованы для целей регулирования.</p>
+                            <p><strong>Ссылка на принципы OECD:</strong> <a href="https://doi.org/10.1787/9789264085442-en" target="_blank">OECD Principles for the Validation of QSAR Models</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Ligand Pro</h3>
+                    <p>Разработка лекарств будущего с помощью ИИ</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Ресурсы</h4>
+                    <ul>
+                        <li><a href="https://ligandpro.ru/" target="_blank">Сайт компании</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Тиньков О.В. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

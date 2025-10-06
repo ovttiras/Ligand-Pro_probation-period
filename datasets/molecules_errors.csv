@@ -1,0 +1,14 @@
+№,SMILES,Причина
+60,[O-][NH2+]1(CCC2)C2(COc2nc(N3CC(CC4)NC4C3)c(cnc(-c3c4c(Cl)cccc4ccc3)c3F)c3n2)CCC1,"[12:37:22] Explicit valence for atom # 1 N, 6, is greater than permitted"
+116,OC(C(F)(F)F)=O.Oc1cc2ccccc2c(-c(ncc2c(N3CC(CC4)NC4C3)nc(N3CCCC3)nc22)c2F)c1,смесь соединений
+117,OC(C(F)(F)F)=O.Oc1cc2ccccc2c(-c(ncc2c(N3CC(CC4)NC4C3)nc(N3CCC3)nc22)c2F)c1,смесь соединений
+119,OC[C@H](CC1)N1c1nc(N2CC(CC3)NC3C2)c(cnc(-c2cc(O)cc3ccccc23)c2F)c2n1.OC(C(F)(F)F)=O,смесь соединений
+180,Nc1nc(N2CC(CC3)NC3C2)c(cnc(-c2cc(O)cc3ccccc23)c2F)c2n1.OC=O,смесь соединений
+558,*[C@H]1CN2CCC[C@@]2(COC2=NC(N3CC4CCC(C3)N4)=C3CCN(C4=CC=CC5=C4C(CC)=CC=C5)CC3=N2)C1,Недопустимые атомные символы
+570,CN/C(=O)=O/C[C@H]1CCC2(CO/C3=N/C4=C(CCN(C5=CC=CC6=C5C(C)=CC=C6)C4)\C(N4CC5CCC(C4)N5)=N/3)CCCN12,"[12:37:23] Explicit valence for atom # 2 C, 5, is greater than permitted"
+586,*C1CC2CN(C3=NC(OCC4CCCN4C)=NC4=C3CCN(C3=CC(O)=CC5=C3C=CC=C5)C4)CC1N2,Недопустимые атомные символы
+596,OC1=CC2=C(C=CC=C2)C(N2CC/C3=C(N4CC5CCC(C4)N5)\N=C(OCC45=N(CCC4)C[C@H](F)C5)\N=C/3C2)=C1,"[12:37:23] Explicit valence for atom # 27 C, 5, is greater than permitted"
+599,CC1=CC=CC2=C1C(N1CC/C3=C(N4CC5CCC(C4)N5)/N=C(OCC45#N(CCC4)C[C@H](F)C5)\N=C/3C1)=CC=C2,"[12:37:23] Explicit valence for atom # 25 C, 6, is greater than permitted"
+609,CN1CCCC1C[2H]/C1=N/C2=C(CCN(C3=CC(O)=CC4=C3C=CCC4)C2)\C(N2CC3CCC(C)(C2)N3)=N/1,"[12:37:23] Explicit valence for atom # 7 H, 2, is greater than permitted"
+616,[2H]=COCC1CCC2(CCC3/N=C(/N4CC5CCC(C4)N5)C4=C(CN(C5=CCCC6=C=CC=C(CC)C65)CC4)N3)CCCN12,"[12:37:23] Explicit valence for atom # 0 H, 2, is greater than permitted"
+636,CN1=CCC[C@H]1CO/C1=N/C2=C(CCN(C3=CC=CC4=C3C(Cl)=CC=C4)C2)\C(N2CC3C/C(=C\C#N)C(C2)N3)=N/1,"[12:37:23] Explicit valence for atom # 1 N, 4, is greater than permitted"
